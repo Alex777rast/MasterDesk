@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   universal:
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 100
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -15,10 +15,10 @@ jobs:
       - name: Check archive and prepare Xcode
         run: |
           set -euo pipefail
-          echo "8ee5e2eb8a377e75d392f61a39339792f7b950c779a385f7f1def58821134bc8  MasterDesk-macOS-175-source.zip" | shasum -a 256 -c -
+          echo "3ef850a8674e9554c8f5e3b665a723a67e70f56cf55dd512ad2a1dd1a5db4bbc  MasterDesk-macOS-175-source.zip" | shasum -a 256 -c -
           unzip -q MasterDesk-macOS-175-source.zip -d mac
           (cd mac && shasum -a 256 -c SHA256SUMS >/dev/null)
-          test "$(uname -m)" = arm64
+          test "$(uname -m)" = x86_64
           if test -d /Applications/Xcode_16.4.app; then
             echo DEVELOPER_DIR=/Applications/Xcode_16.4.app/Contents/Developer >> "$GITHUB_ENV"
           fi
